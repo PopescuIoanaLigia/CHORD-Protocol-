@@ -14,7 +14,7 @@ Procesează un mesaj de tip lookup primit de la alt nod. Pași: 1. Adaugă self.
 Inițierea lookup-urilor locale:
 Pentru fiecare cheie de căutat în fișierul de input, creează un mesaj LookupMsg cu initiator_id = self.id, key = cheie, path_len = 0. Trimite mesajul către propriul rank folosind MPI_Send cu tag TAG_LOOKUP_REQ.
 
-TO-DO 5: Service-loop distribuit
+Service-loop distribuit:
 Nodul rulează un loop în care: 1. Primește mesaje cu MPI_Recv (orice sursă și orice tag). 2. Procesează mesajele: TAG_LOOKUP_REQ → handle_lookup_request(), TAG_LOOKUP_REP → afișează path-ul și incrementează contorul de lookups finalizate, TAG_DONE → contor pentru noduri care au terminat toate lookups. 3. Când toate lookups locale sunt terminate, trimite TAG_DONE către toate nodurile. 4. Loop-ul se oprește când toate nodurile au trimis TAG_DONE.
 
 (Liniile de debug ajuta la detectarea erorilor in cazul reabordarii)
